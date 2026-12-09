@@ -1,0 +1,1 @@
+insert into patients (nom, prenom, date_naissance, sexe,telephone,adresse) values ('Rktm', 'Tojo', '2008-06-06', 'M', '1234567890', '123 Main St');
