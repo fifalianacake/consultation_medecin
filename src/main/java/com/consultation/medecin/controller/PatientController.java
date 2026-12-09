@@ -11,10 +11,7 @@ import javax.servlet.http.HttpServletResponse;
 import java.util.Map;
 import java.util.function.Supplier;
 
-/**
- * Patient REST API. The framework matches exact URLs and only handles GET and POST,
- * so the id is passed as the {@code id} query/form parameter.
- */
+
 @Controller
 public class PatientController {
     private final PatientService service = new PatientService();
@@ -31,7 +28,6 @@ public class PatientController {
         return handle(response, HttpServletResponse.SC_OK, () -> service.getById(id));
     }
 
-    /** Body: JSON ({@code Content-Type: application/json}) or form fields. */
     @Url(value = "/api/patients/create", method = "POST")
     @WebAPI
     public Object create(Patient patient, HttpServletResponse response) {

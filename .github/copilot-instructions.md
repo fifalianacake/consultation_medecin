@@ -5,5 +5,5 @@
 - Routes are exact URLs with GET/POST only; ids are passed as the `id` parameter.
 - Compile with `-parameters` (set in pom.xml): the framework binds arguments by parameter name.
 - PostgreSQL table: `patients`, accessed with plain JDBC (`PatientRepository`).
-- QR scheduling uses dynamic configuration and never hardcodes patient data.
+- QR generation (`generate-qr.sh`, `PatientQrGenerator`) is a separate program; it uses dynamic configuration and never hardcodes patient data.
 - Compile with `mvn clean package` before committing.

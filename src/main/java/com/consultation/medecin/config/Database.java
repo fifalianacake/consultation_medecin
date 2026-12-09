@@ -13,7 +13,6 @@ public final class Database {
 
     static {
         try {
-            // Tomcat's WEB-INF/lib class loader is not seen by DriverManager's service loading
             Class.forName("org.postgresql.Driver");
         } catch (ClassNotFoundException e) {
             throw new ExceptionInInitializerError(e);
