@@ -1,5 +1,6 @@
 package com.consultation.medecin.service;
 
+import com.consultation.medecin.messaging.PatientQrPublisher;
 import com.consultation.medecin.model.Patient;
 import com.consultation.medecin.repository.PatientRepository;
 
@@ -27,9 +28,12 @@ public class PatientService {
         return repository.findById(id).orElseThrow(() -> new PatientNotFoundException(id));
     }
 
+    /** Saves the patient, then asks the QR worker (through RabbitMQ) to create its QR code. */
     public Patient create(Patient patient) {
         validate(patient);
-        return repository.insert(patient);
+        Patient saved = repository.insert(patient);
+        PatientQrPublisher.get().publish(saved.getId());
+        return saved;
     }
 
     public Patient update(Integer id, Patient patient) {

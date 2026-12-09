@@ -66,3 +66,16 @@ Images are then at `http://cdn.localhost:8080/patient/{id}/qrcode/{id}-qrcode.jp
 - `/medecin/patients`: patient list
 - `/medecin/patients/saisie`: new patient (`?id=` to edit)
 - `/medecin/patients/fiche?id=`: patient detail with its QR code
+
+## Automatic QR codes (RabbitMQ)
+
+Creating a patient (page or API) sends its id to the RabbitMQ queue `patient.qrcode`
+(`app.rabbitmq.*` in `application.properties`). The QR program reads the queue and writes the QR code:
+
+```bash
+sudo apt install rabbitmq-server     # once; the service starts on its own
+./qr-worker.sh                       # leave it running
+```
+
+Messages wait in the queue while the worker is stopped. If RabbitMQ is down, the patient is still
+saved (a warning is logged) and `./generate-qr.sh` creates the missing QR codes later.
