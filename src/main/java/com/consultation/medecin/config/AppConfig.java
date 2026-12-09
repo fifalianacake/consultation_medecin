@@ -23,8 +23,4 @@ public final class AppConfig {
         return CONFIG.getLong(key, defaultValue);
     }
 }
-//cretate patient->create autom qr code: use rabbit mQ java sends mssg enters rabbit and program reads mssg and generates qr code and save in /cdn/patien
 
-//paramaetre:temp,tension arterielle,poids,pulse; ordonance:posology,medicament,duree
-//table association : consultation,patient,medecin,etablissement mediacle 
-//qrcode in virtual host in java project .qr cde points to php 
