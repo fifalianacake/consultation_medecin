@@ -110,6 +110,20 @@ public class PatientQrGenerator {
         return ids;
     }
 
+    /**
+     * Writes the QR code of patient {@code id} if it does not exist yet (used by PatientQrWorker).
+     * @return true if a file was created, false if it was already there
+     */
+    public boolean generateFor(int id) throws Exception {
+        if (Files.isRegularFile(qrPath(id))) {
+            return false;
+        }
+        Patient patient = new Patient();
+        patient.setId(id);
+        generateQrCode(new QRCodeWriter(), patient);
+        return true;
+    }
+
     private Path qrPath(Integer id) {
         return Paths.get(cdnPatientRoot, String.valueOf(id), "qrcode", id + "-qrcode.jpg");
     }

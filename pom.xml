@@ -47,6 +47,8 @@
     </dependency>
     <dependency><groupId>com.google.zxing</groupId><artifactId>core</artifactId><version>3.5.3</version></dependency>
     <dependency><groupId>com.google.zxing</groupId><artifactId>javase</artifactId><version>3.5.3</version></dependency>
+    <!-- create patient -> message in RabbitMQ -> qr-worker.sh writes the QR code -->
+    <dependency><groupId>com.rabbitmq</groupId><artifactId>amqp-client</artifactId><version>5.22.0</version></dependency>
   </dependencies>
 
   <build>
