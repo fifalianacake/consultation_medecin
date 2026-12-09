@@ -3,7 +3,7 @@
 <%@ page import="static com.consultation.medecin.util.Html.esc" %>
 <%
     Patient p = (Patient) request.getAttribute("patient");
-    boolean hasQrCode = Boolean.TRUE.equals(request.getAttribute("hasQrCode"));
+    String qrCodeUrl = (String) request.getAttribute("qrCodeUrl");
     String ctx = request.getContextPath();
 %>
 <!DOCTYPE html>
@@ -41,12 +41,13 @@
     </table>
 
     <div class="qr">
-        <% if (hasQrCode) { %>
-            <img src="<%= ctx %>/patients/qrcode?id=<%= p.getId() %>" alt="QR code du patient <%= p.getId() %>">
-            <div><a href="<%= ctx %>/patients/qrcode?id=<%= p.getId() %>" download="<%= p.getId() %>-qrcode.jpg">Télécharger</a></div>
-        <% } else { %>
-            <p class="muted">QR code pas encore généré.<br>Lancez <code>./generate-qr.sh</code> puis rechargez la page.</p>
-        <% } %>
+        <%-- served by the cdn.localhost virtual host; the message shows if the image is missing --%>
+        <div id="qr-ok">
+            <img src="<%= esc(qrCodeUrl) %>" alt="QR code du patient <%= p.getId() %>"
+                 onerror="document.getElementById('qr-ok').hidden = true; document.getElementById('qr-missing').hidden = false;">
+            <div><a href="<%= esc(qrCodeUrl) %>" target="_blank">Ouvrir l'image</a></div>
+        </div>
+        <p id="qr-missing" class="muted" hidden>QR code pas encore généré.<br>Lancez <code>./generate-qr.sh</code> puis rechargez la page.</p>
     </div>
 </div>
 

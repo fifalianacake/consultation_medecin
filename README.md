@@ -48,3 +48,21 @@ creates a QR code only for the patients that do not have one yet:
 
 It exits with code 1 if the API cannot be reached. The `APP_CDN_PATIENT_ROOT` environment variable
 overrides `app.cdn.patient-root`; a relative root is resolved from the folder you run the script in.
+
+The QR folder is served by a Tomcat virtual host, so pages never show the disk path. Add this to
+`$TOMCAT_HOME/conf/server.xml`, inside `<Engine>`, then restart Tomcat:
+
+```xml
+<Host name="cdn.localhost" appBase="cdn-apps" unpackWARs="false" autoDeploy="false">
+  <Context path="" docBase="/absolute/path/to/consultation_medecin/cdn" />
+</Host>
+```
+
+Images are then at `http://cdn.localhost:8080/patient/{id}/qrcode/{id}-qrcode.jpg`
+(`app.cdn.patient-url` in `application.properties`).
+
+## Pages
+
+- `/medecin/patients`: patient list
+- `/medecin/patients/saisie`: new patient (`?id=` to edit)
+- `/medecin/patients/fiche?id=`: patient detail with its QR code
