@@ -2,6 +2,7 @@ package com.consultation.medecin.service;
 
 import com.consultation.medecin.messaging.PatientQrPublisher;
 import com.consultation.medecin.model.Patient;
+import com.consultation.medecin.repository.ConsultationRepository;
 import com.consultation.medecin.repository.PatientRepository;
 
 import java.util.List;
@@ -28,7 +29,6 @@ public class PatientService {
         return repository.findById(id).orElseThrow(() -> new PatientNotFoundException(id));
     }
 
-    /** Saves the patient, then asks the QR worker (through RabbitMQ) to create its QR code. */
     public Patient create(Patient patient) {
         validate(patient);
         Patient saved = repository.insert(patient);
@@ -49,7 +49,13 @@ public class PatientService {
     }
 
     public void delete(Integer id) {
-        repository.delete(getById(id).getId());
+        Patient patient = getById(id);
+        int count = new ConsultationRepository().countByPatient(patient.getId());
+        if (count > 0) {
+            throw new IllegalArgumentException("Suppression impossible : le patient a " + count
+                    + " consultation(s). Supprimez d'abord ses consultations.");
+        }
+        repository.delete(patient.getId());
     }
 
     private static void validate(Patient patient) {

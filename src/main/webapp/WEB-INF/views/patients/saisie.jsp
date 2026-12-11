@@ -12,25 +12,18 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
+    <%@ include file="../_head.jspf" %>
     <title><%= edit ? "Modifier un patient" : "Nouveau patient" %></title>
-    <style>
-        body { font-family: sans-serif; margin: 2rem; }
-        form { max-width: 28rem; }
-        label { display: block; margin-top: .8rem; }
-        input, select, textarea { width: 100%; padding: .3rem; box-sizing: border-box; }
-        button { margin-top: 1rem; padding: .4rem 1rem; }
-        .error { color: #b00020; border: 1px solid #b00020; padding: .5rem; max-width: 28rem; }
-    </style>
 </head>
 <body>
+<%@ include file="../_nav.jspf" %>
 <h1><%= edit ? "Modifier le patient n°" + p.getId() : "Nouveau patient" %></h1>
 
 <% if (error != null) { %>
     <p class="error"><%= esc(error) %></p>
 <% } %>
 
-<form method="post" action="<%= ctx %>/patients/save">
+<form class="edit" method="post" action="<%= ctx %>/patients/save">
     <% if (edit) { %>
         <input type="hidden" name="id" value="<%= p.getId() %>">
     <% } %>

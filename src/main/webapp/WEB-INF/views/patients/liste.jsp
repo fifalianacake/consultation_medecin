@@ -8,18 +8,11 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
+    <%@ include file="../_head.jspf" %>
     <title>Liste des patients</title>
-    <style>
-        body { font-family: sans-serif; margin: 2rem; }
-        table { border-collapse: collapse; width: 100%; }
-        th, td { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left; }
-        th { background: #f0f0f0; }
-        form { display: inline; }
-        .actions a, .actions button { margin-right: .4rem; }
-    </style>
 </head>
 <body>
+<%@ include file="../_nav.jspf" %>
 <h1>Liste des patients</h1>
 <p><a href="<%= ctx %>/patients/saisie">+ Nouveau patient</a></p>
 
@@ -42,7 +35,7 @@
         <td class="actions">
             <a href="<%= ctx %>/patients/fiche?id=<%= p.getId() %>">Fiche</a>
             <a href="<%= ctx %>/patients/saisie?id=<%= p.getId() %>">Modifier</a>
-            <form method="post" action="<%= ctx %>/patients/supprimer"
+            <form class="inline" method="post" action="<%= ctx %>/patients/supprimer"
                   onsubmit="return confirm('Supprimer ce patient ?');">
                 <input type="hidden" name="id" value="<%= p.getId() %>">
                 <button type="submit">Supprimer</button>

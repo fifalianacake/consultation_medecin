@@ -1,0 +1,30 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Included in <head> of every page: shared styles --%>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+    body { font-family: sans-serif; margin: 0 2rem 2rem; color: #222; }
+    nav { display: flex; gap: 1.2rem; padding: .8rem 0; border-bottom: 1px solid #ddd; margin-bottom: 1rem; }
+    nav a { text-decoration: none; color: #0b57d0; }
+    nav strong { margin-right: .8rem; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.15rem; margin-top: 1.8rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+    th { background: #f0f0f0; }
+    table.kv { width: auto; }
+    form.inline { display: inline; }
+    .actions a, .actions button, .actions form { margin-right: .4rem; }
+    form.edit { max-width: 32rem; }
+    form.edit label { display: block; margin-top: .8rem; }
+    form.edit input, form.edit select, form.edit textarea { width: 100%; padding: .3rem; box-sizing: border-box; }
+    fieldset { margin-top: 1rem; border: 1px solid #ccc; }
+    .row { display: flex; gap: .8rem; }
+    .row > label { flex: 1; }
+    button { padding: .3rem .8rem; cursor: pointer; }
+    form.edit button { margin-top: 1rem; }
+    .error { color: #b00020; border: 1px solid #b00020; padding: .5rem; }
+    .muted { color: #666; }
+    .card { border: 1px solid #ccc; border-radius: 4px; padding: .8rem 1rem; margin: .8rem 0; }
+    .card h3 { margin: 0 0 .4rem; font-size: 1rem; }
+</style>

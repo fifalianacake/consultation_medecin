@@ -11,13 +11,11 @@ import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-/** Row of the {@code patients} table. */
 public class Patient {
     private Integer id;
     private String nom;
     private String prenom;
 
-    // The framework's ObjectMapper has no JavaTimeModule: java.time types need explicit (de)serializers
     @JsonFormat(pattern = "yyyy-MM-dd")
     @JsonSerialize(using = LocalDateSerializer.class)
     @JsonDeserialize(using = LocalDateDeserializer.class)

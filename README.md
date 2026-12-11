@@ -63,9 +63,24 @@ Images are then at `http://cdn.localhost:8080/patient/{id}/qrcode/{id}-qrcode.jp
 
 ## Pages
 
-- `/medecin/patients`: patient list
-- `/medecin/patients/saisie`: new patient (`?id=` to edit)
-- `/medecin/patients/fiche?id=`: patient detail with its QR code
+Each list has add / edit / delete. Errors (e.g. deleting a doctor still used by a consultation) are shown on the page.
+
+- `/medecin/patients`: patients; `/patients/fiche?id=` shows the QR code and the history of
+  consultations with their paramètres and ordonnance
+- `/medecin/consultations` (`?patientId=` to filter): consultations; `/consultations/fiche?id=`
+  shows paramètres and the ordonnance, where medicines are added, edited and removed
+- `/medecin/medecins`, `/medecin/etablissements`, `/medecin/medicaments`: reference lists
+
+A patient with consultations cannot be deleted: delete the consultations first.
+Deleting a consultation also deletes its paramètres and ordonnance.
+
+## Consultation API
+
+| Action | Request |
+| --- | --- |
+| Patient fiche with history (consultations, paramètres, ordonnances) | `GET /medecin/api/patients/fiche?id={id}` |
+| Consultations (optionally of one patient) | `GET /medecin/api/consultations[?patientId={id}]` |
+| One consultation with paramètres and ordonnance | `GET /medecin/api/consultations/detail?id={id}` |
 
 ## Automatic QR codes (RabbitMQ)
 

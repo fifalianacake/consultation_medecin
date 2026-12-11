@@ -14,17 +14,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/** Plain JDBC access to the {@code patients} table. */
 public class PatientRepository {
 
-    private static final String COLUMNS =
-            "id, nom, prenom, date_naissance, sexe, telephone, adresse, date_creation";
+    private static final String COLUMNS = "id, nom, prenom, date_naissance, sexe, telephone, adresse, date_creation";
 
     public List<Patient> findAll() {
         String sql = "SELECT " + COLUMNS + " FROM patients ORDER BY id";
         try (Connection c = Database.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+                PreparedStatement ps = c.prepareStatement(sql);
+                ResultSet rs = ps.executeQuery()) {
             List<Patient> patients = new ArrayList<>();
             while (rs.next()) {
                 patients.add(map(rs));
@@ -38,7 +36,7 @@ public class PatientRepository {
     public Optional<Patient> findById(Integer id) {
         String sql = "SELECT " + COLUMNS + " FROM patients WHERE id = ?";
         try (Connection c = Database.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
+                PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) {
                 return rs.next() ? Optional.of(map(rs)) : Optional.empty();
@@ -52,7 +50,7 @@ public class PatientRepository {
         String sql = "INSERT INTO patients (nom, prenom, date_naissance, sexe, telephone, adresse) "
                 + "VALUES (?, ?, ?, ?, ?, ?) RETURNING " + COLUMNS;
         try (Connection c = Database.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
+                PreparedStatement ps = c.prepareStatement(sql)) {
             bindFields(ps, patient);
             try (ResultSet rs = ps.executeQuery()) {
                 rs.next();
@@ -67,7 +65,7 @@ public class PatientRepository {
         String sql = "UPDATE patients SET nom = ?, prenom = ?, date_naissance = ?, sexe = ?, "
                 + "telephone = ?, adresse = ? WHERE id = ? RETURNING " + COLUMNS;
         try (Connection c = Database.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
+                PreparedStatement ps = c.prepareStatement(sql)) {
             bindFields(ps, patient);
             ps.setInt(7, patient.getId());
             try (ResultSet rs = ps.executeQuery()) {
@@ -81,7 +79,7 @@ public class PatientRepository {
 
     public void delete(Integer id) {
         try (Connection c = Database.getConnection();
-             PreparedStatement ps = c.prepareStatement("DELETE FROM patients WHERE id = ?")) {
+                PreparedStatement ps = c.prepareStatement("DELETE FROM patients WHERE id = ?")) {
             ps.setInt(1, id);
             ps.executeUpdate();
         } catch (SQLException e) {

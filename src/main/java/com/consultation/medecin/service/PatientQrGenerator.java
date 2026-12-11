@@ -26,11 +26,7 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * Standalone program, run while the app is up (see generate-qr.sh): fetches the patients
- * through the API, scans the CDN folder, and writes a QR code only for the patients that do
- * not have one yet: {root}/{id}/qrcode/{id}-qrcode.jpg.
- */
+
 public class PatientQrGenerator {
     private static final Logger LOGGER = Logger.getLogger(PatientQrGenerator.class.getName());
 
@@ -55,7 +51,6 @@ public class PatientQrGenerator {
         System.exit(generator.generatePatientQrcodes() ? 0 : 1);
     }
 
-    /** @return false if the API could not be read or a QR code could not be written */
     public boolean generatePatientQrcodes() {
         try {
             HttpRequest request = HttpRequest.newBuilder(URI.create(apiUrl))
@@ -92,7 +87,6 @@ public class PatientQrGenerator {
         }
     }
 
-    /** Ids of the patients whose {root}/{id}/qrcode/{id}-qrcode.jpg already exists. */
     private Set<Integer> scanExistingQrcodes() throws IOException {
         Set<Integer> ids = new HashSet<>();
         Path root = Paths.get(cdnPatientRoot);
@@ -110,10 +104,7 @@ public class PatientQrGenerator {
         return ids;
     }
 
-    /**
-     * Writes the QR code of patient {@code id} if it does not exist yet (used by PatientQrWorker).
-     * @return true if a file was created, false if it was already there
-     */
+
     public boolean generateFor(int id) throws Exception {
         if (Files.isRegularFile(qrPath(id))) {
             return false;
