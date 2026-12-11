@@ -1,0 +1,13 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Included at the top of <body>: menu, and the "erreur" message sent by redirects --%>
+<nav>
+    <strong>Consultation médecin</strong>
+    <a href="<%= request.getContextPath() %>/patients">Patients</a>
+    <a href="<%= request.getContextPath() %>/consultations">Consultations</a>
+    <a href="<%= request.getContextPath() %>/medecins">Médecins</a>
+    <a href="<%= request.getContextPath() %>/etablissements">Établissements</a>
+    <a href="<%= request.getContextPath() %>/medicaments">Médicaments</a>
+</nav>
+<% if (request.getParameter("erreur") != null) { %>
+    <p class="error"><%= com.consultation.medecin.util.Html.esc(request.getParameter("erreur")) %></p>
+<% } %>

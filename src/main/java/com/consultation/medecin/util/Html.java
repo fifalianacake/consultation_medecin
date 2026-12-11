@@ -1,11 +1,27 @@
 package com.consultation.medecin.util;
 
-/** Escapes values written into JSP pages (no JSTL in this project). */
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 public final class Html {
+    private static final DateTimeFormatter DISPLAY = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+    private static final DateTimeFormatter INPUT = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm");
+
     private Html() {
     }
 
-    /** HTML-escaped text; {@code null} becomes an empty string. */
+    public static String dateTime(LocalDateTime value) {
+        return value == null ? "" : value.format(DISPLAY);
+    }
+
+    public static String inputDateTime(LocalDateTime value) {
+        return value == null ? "" : value.format(INPUT);
+    }
+
+    public static String selected(Integer a, Integer b) {
+        return a != null && a.equals(b) ? "selected" : "";
+    }
+
     public static String esc(Object value) {
         if (value == null) {
             return "";

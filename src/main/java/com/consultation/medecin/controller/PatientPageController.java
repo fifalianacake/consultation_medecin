@@ -2,18 +2,18 @@ package com.consultation.medecin.controller;
 
 import com.consultation.medecin.config.AppConfig;
 import com.consultation.medecin.model.Patient;
+import com.consultation.medecin.service.ConsultationService;
 import com.consultation.medecin.service.PatientNotFoundException;
 import com.consultation.medecin.service.PatientService;
 import framework.annotation.Controller;
 import framework.annotation.Url;
 import framework.util.ModAndView;
 
-
 @Controller
 public class PatientPageController {
     private final PatientService service = new PatientService();
-    private final String cdnPatientUrl =
-            AppConfig.get("app.cdn.patient-url", "http://cdn.localhost:8080/patient");
+    private final ConsultationService consultations = new ConsultationService();
+    private final String cdnPatientUrl = AppConfig.get("app.cdn.patient-url", "http://cdn.localhost:8080/patient");
 
     @Url(value = "/", method = "GET")
     public ModAndView home() {
@@ -34,6 +34,7 @@ public class PatientPageController {
             ModAndView mav = new ModAndView("patients/fiche");
             mav.addValue("patient", patient);
             mav.addValue("qrCodeUrl", qrCodeUrl(patient.getId()));
+            mav.addValue("consultations", consultations.getHistorique(patient.getId()));
             return mav;
         } catch (IllegalArgumentException | PatientNotFoundException e) {
             return new ModAndView("redirect:/patients");
@@ -66,13 +67,17 @@ public class PatientPageController {
     public ModAndView supprimer(Integer id) {
         try {
             service.delete(id);
+            return Pages.redirect("/patients");
         } catch (IllegalArgumentException | PatientNotFoundException e) {
+            return Pages.redirectWithError("/patients", e.getMessage());
         }
-        return new ModAndView("redirect:/patients");
-    }
+        
+    
 
-    private String qrCodeUrl(Integer id) {
-        return cdnPatientUrl + "/" + id + "/qrcode/" + id + "-qrcode.jpg";
+    
+    
+        String qrCodeUrl(Integer id) {
+    return cdnPatientUrl + "/" + id + "/qrcode/" + id + "-qrcode.jpg";
     }
 
     private static ModAndView form(Patient patient, String error) {
